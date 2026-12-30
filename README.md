@@ -1,48 +1,37 @@
-# Galetic
+# 🌻 Galetic
 
-Galeri foto bertema bunga lily dan bunga matahari. Pengunjung bebas melihat; **hanya admin
-(`amoymimoy55@gmail.com`) yang bisa upload dan hapus foto**. Tanpa build step: HTML + CSS + JS biasa,
-database dan storage di Supabase, hosting di GitHub Pages.
+> A minimalist, floral-themed photo gallery inspired by lilies and sunflowers. Built with zero build steps using vanilla HTML, CSS, and JavaScript, powered by **Supabase** and hosted on **GitHub Pages**.
 
-## 1. Siapkan Supabase (database baru)
+![Vanilla JS](https://img.shields.io/badge/Vanilla-HTML%20%7C%20CSS%20%7C%20JS-F7DF1E?logo=javascript&logoColor=black)
+![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222222?logo=githubpages&logoColor=white)
 
-1. Buat project baru di <https://supabase.com/dashboard>.
-2. **SQL Editor → New query** → tempel isi `supabase/schema.sql` → **Run**.
-   Ini membuat tabel `posts`, bucket `photos`, dan aturan keamanan (RLS): semua orang boleh melihat,
-   hanya admin yang boleh menulis/menghapus (dicek di server, bukan hanya di tampilan).
-3. **Authentication → Users → Add user → Create new user**: email `amoymimoy55@gmail.com`,
-   isi password, centang **Auto Confirm User**.
-4. **Authentication → Sign In / Providers → Email**: matikan **Allow new users to sign up**
-   (supaya tidak ada orang lain yang bisa membuat akun).
-5. **Project Settings → API**: salin **Project URL** dan **anon public key**, lalu isi di
-   `src/js/config.js` (`supabaseUrl`, `supabaseAnonKey`). Anon key memang publik dan aman di-commit.
+---
 
-## 2. Deploy ke GitHub Pages
+## ✨ Features
 
-```bash
-git init -b main
-git add .
-git commit -m "Galetic"
-git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin main
-```
+- **Public Viewing, Restricted Admin:** Anyone can browse the gallery freely, while only the designated admin (`amoymimoy55@gmail.com`) can upload and delete photos.
+- **Server-Side Security (RLS):** Write and delete permissions are enforced at the database level via Supabase Row Level Security—not just hidden in the UI.
+- **Zero Build Step:** Pure HTML, CSS, and JavaScript. No bundler, no `npm install`, no framework overhead.
+- **Client-Side Image Optimization:** Uploaded images are automatically compressed in the browser into two sizes (`1920px` full view and `640px` thumbnail) for fast loading without paid image transformation add-ons.
+- **iPhone Friendly:** Automatic HEIC-to-standard-format conversion directly in the browser.
+- **Lazy-Loaded Audio:** Background track (`musik.mp3`, 5.5 MB) only loads when a visitor clicks the music button.
+- **Local Favorites:** Visitors can bookmark favorite photos using their browser's local storage.
+- **Accessible Motion:** Animations automatically respect the user's `prefers-reduced-motion` setting.
 
-Lalu di GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-Workflow `.github/workflows/pages.yml` akan deploy otomatis setiap push ke `main`.
-Situs live di `https://<username>.github.io/<repo>/`.
+---
 
-Terakhir, di Supabase **Authentication → URL Configuration** isi **Site URL** dan **Redirect URLs**
-dengan alamat GitHub Pages di atas (diperlukan untuk tautan masuk lewat email).
+## 🚀 1. Set Up Supabase
 
-## Cara pakai admin
-
-Tekan **Masuk admin** → email + password (atau kirim tautan masuk ke email) → tombol **Tambah foto**
-muncul. Buka foto lalu tekan ikon tempat sampah untuk menghapus. Akun selain admin otomatis dikeluarkan.
-
-## Catatan teknis
-
-- Setiap foto dikompres di browser menjadi dua ukuran (1920 px dan 640 px thumbnail), jadi galeri
-  cepat tanpa fitur transformasi gambar berbayar. HEIC dari iPhone dikonversi otomatis.
-- `musik.mp3` (5,5 MB) hanya dimuat saat tombol musik ditekan.
-- Favorit disimpan di browser masing-masing pengunjung.
-- Gerakan animasi otomatis berhenti bagi pengguna dengan pengaturan *reduce motion*.
+1. Create a new project in the [Supabase Dashboard](https://supabase.com/dashboard).
+2. Navigate to **SQL Editor → New query**, paste the contents of `supabase/schema.sql`, and click **Run**.
+   - This creates the `posts` table, the `photos` storage bucket, and the Row Level Security (RLS) policies allowing public read access and admin-only write/delete access.
+3. Navigate to **Authentication → Users → Add user → Create new user**:
+   - **Email:** `amoymimoy55@gmail.com`
+   - **Password:** Choose a strong password.
+   - Check **Auto Confirm User**.
+4. Navigate to **Authentication → Sign In / Providers → Email** and disable **Allow new users to sign up** to prevent unauthorized account creation.
+5. Navigate to **Project Settings → API**, copy your **Project URL** and **anon public key**, and paste them into `src/js/config.js`:
+   ```js
+   supabaseUrl: 'YOUR_PROJECT_URL',
+   supabaseAnonKey: 'YOUR_ANON_PUBLIC_KEY',
